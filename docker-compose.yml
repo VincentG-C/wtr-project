@@ -1,0 +1,36 @@
+services:
+  frontend:
+    build: ./front
+    ports:
+      - target: 80
+        published: 80
+        protocol: tcp
+        mode: host
+    depends_on:
+      - backend
+
+  backend:
+    build: ./back
+    depends_on:
+      - db
+    environment:
+      - POSTGRES_URL=db:5432
+      - PORT=3000
+  db:
+    image: postgres:19.0
+    environment:
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - target: 5432
+        published: 5432
+        protocol: tcp
+        mode: host
+  adminer: 
+    image: adminer
+    ports: 
+        - target: 8080
+          published: 25565
+          protocol: tcp
+          mode: host
