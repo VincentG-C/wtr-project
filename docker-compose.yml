@@ -15,6 +15,11 @@ services:
     build: ./back
     depends_on:
       - db
+    ports:
+      - target: 3000
+        published: 3000
+        protocol: tcp
+        mode: host
     environment:
       - POSTGRES_URL=db
       - PORT=3000
